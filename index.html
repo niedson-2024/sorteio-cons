@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Conscienciologia — Portal de Aleatoriedades</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -217,17 +218,13 @@
 
       function renderVideoConsc(v) {
         var ytId = getYouTubeId(v.url);
+        var originParam = (location.protocol === 'http:' || location.protocol === 'https:') ? ('&origin=' + encodeURIComponent(location.origin)) : '';
         document.getElementById('card-video').innerHTML =
           '<div class="space-y-2.5">' +
             (ytId
-              ? '<a href="' + escapeHtml(v.url) + '" target="_blank" rel="noopener noreferrer" class="relative block w-full aspect-video rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-900 group" title="Clique para assistir no YouTube">' +
-                  '<img src="https://img.youtube.com/vi/' + ytId + '/hqdefault.jpg" alt="' + escapeHtml(v.title) + '" class="w-full h-full object-cover group-hover:scale-105 transition duration-300 opacity-90 group-hover:opacity-100" />' +
-                  '<div class="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/15 transition">' +
-                    '<div class="w-12 h-9 rounded-xl bg-red-600 group-hover:bg-red-700 flex items-center justify-center shadow-lg transition">' +
-                      '<svg class="w-5 h-5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>' +
-                    '</div>' +
-                  '</div>' +
-                '</a>'
+              ? '<div class="w-full aspect-video rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-black shadow-sm">' +
+                  '<iframe src="https://www.youtube-nocookie.com/embed/' + ytId + '?rel=0' + originParam + '" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="' + escapeHtml(v.title) + '"></iframe>' +
+                '</div>'
               : '') +
             '<h3 class="font-bold text-xs sm:text-sm leading-snug">' + escapeHtml(v.title) + '</h3>' +
             '<p class="text-[11px] text-slate-500 dark:text-slate-400">' + escapeHtml(v.channel) + '</p>' +
@@ -251,6 +248,7 @@
 
       function renderVerbete(v) {
         var ytId = getYouTubeId(v.youtube);
+        var originParam = (location.protocol === 'http:' || location.protocol === 'https:') ? ('&origin=' + encodeURIComponent(location.origin)) : '';
         document.getElementById('card-verbete').innerHTML =
           '<div class="space-y-3">' +
             '<h3 class="font-bold text-base sm:text-lg text-sky-800 dark:text-sky-300 leading-snug">' + escapeHtml(v.titulo) + '</h3>' +
@@ -263,14 +261,9 @@
             '<p class="font-serif text-[14px] sm:text-[15px] text-slate-800 dark:text-slate-200 leading-[1.8]"><strong class="font-sans text-xs uppercase tracking-wider text-sky-700 dark:text-sky-400">Definologia:</strong> ' + escapeHtml(v.definologia) + '</p>' +
             (v.sinonimologia ? '<p class="font-serif text-[13px] sm:text-[14px] text-slate-700 dark:text-slate-300 leading-[1.75]"><strong class="font-sans text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Sinonimologia:</strong> ' + escapeHtml(v.sinonimologia) + '</p>' : '') +
             (ytId
-              ? '<a href="' + escapeHtml(v.youtube) + '" target="_blank" rel="noopener noreferrer" class="relative block w-full max-w-sm aspect-video rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-900 group mt-2" title="Clique para assistir a Tertúlia no YouTube">' +
-                  '<img src="https://img.youtube.com/vi/' + ytId + '/hqdefault.jpg" alt="Capa da Tertúlia" class="w-full h-full object-cover group-hover:scale-105 transition duration-300 opacity-90 group-hover:opacity-100" />' +
-                  '<div class="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/15 transition">' +
-                    '<div class="w-14 h-10 rounded-xl bg-red-600 group-hover:bg-red-700 flex items-center justify-center shadow-lg transition">' +
-                      '<svg class="w-6 h-6 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>' +
-                    '</div>' +
-                  '</div>' +
-                '</a>'
+              ? '<div class="w-full max-w-md aspect-video rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-black shadow-sm mt-2">' +
+                  '<iframe src="https://www.youtube-nocookie.com/embed/' + ytId + '?rel=0' + originParam + '" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="Vídeo da Tertúlia"></iframe>' +
+                '</div>'
               : '') +
             '<div class="flex flex-wrap gap-2 pt-1">' +
               (v.pdf ? '<a href="' + escapeHtml(v.pdf) + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-semibold">Abrir PDF ↗</a>' : '') +
