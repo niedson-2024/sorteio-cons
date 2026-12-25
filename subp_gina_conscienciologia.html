@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conscienciologia — Portal de Aleatoriedades</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Merriweather', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .versalete {
+      font-variant: small-caps;
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    .glass { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans transition-colors duration-300 relative overflow-x-hidden">
+  <div id="bg-layer" class="fixed inset-0 bg-cover bg-center transition-all duration-700 -z-20"></div>
+  <div class="fixed inset-0 bg-white/25 dark:bg-slate-950/35 -z-10"></div>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-4">
+    <!-- Cabeçalho da subpágina -->
+    <header class="flex flex-wrap items-center justify-between gap-3 glass bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl px-4 py-3 shadow-sm">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-sky-600 text-white flex items-center justify-center text-xl shadow shrink-0">🧠</div>
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Portal de Aleatoriedades</p>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">Conscienciologia</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Verbete, Vídeo, Ortopensata e Frase / Questionologia</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="window.drawAll()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold shadow-sm cursor-pointer">🎲 Sortear Tema</button>
+        <button id="theme-btn" onclick="window.toggleTheme()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold cursor-pointer">Tema Escuro</button>
+      </div>
+    </header>
+
+    <!-- Cards -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+      <article class="md:col-span-2 glass bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-extrabold text-sm sm:text-base">📖 Verbete</h2>
+          <button onclick="window.drawVerbete()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold cursor-pointer" title="Sortear novamente">↻</button>
+        </div>
+        <div id="card-verbete"></div>
+      </article>
+
+      <article class="glass bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-extrabold text-sm sm:text-base">▶️ Vídeo Conscienciologia</h2>
+          <button onclick="window.drawVideoConsc()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold cursor-pointer" title="Sortear novamente">↻</button>
+        </div>
+        <div id="card-video"></div>
+      </article>
+
+      <article class="glass bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-extrabold text-sm sm:text-base">💡 Ortopensata</h2>
+          <button onclick="window.drawOrtopensata()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold cursor-pointer" title="Sortear novamente">↻</button>
+        </div>
+        <div id="card-ortopensata"></div>
+      </article>
+
+      <article class="md:col-span-2 glass bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-extrabold text-sm sm:text-base">❓ Frase / Questionologia</h2>
+          <button onclick="window.drawQuestionologia()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold cursor-pointer" title="Sortear novamente">↻</button>
+        </div>
+        <div id="card-questionologia"></div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var recentVerbetes = [];
+      var recentVideos = [];
+      var recentOrtopensatas = [];
+      var recentQuestionologias = [];
+      var totalVerbetes = 7611; // valor inicial atualizado automaticamente ao abrir a página
+
+      var VERBETES_SAMPLE = [
+        {
+          numero: 1032,
+          titulo: '1032 - Realidade Única',
+          verbetografo: 'W. V. - Waldo Vieira',
+          definologia: 'A realidade única é a analisada e vivenciada pela conscin lúcida, ou pela consciex autoconsciente, englobando todas as facetas ou dimensões da realidade cósmica.',
+          sinonimologia: '1. Realidade cosmovisiológica. 2. Realidade multidimensional. 3. Abordagem real.',
+          pdf: 'https://arquivos.enciclopediadaconscienciologia.org/verbetes/1032.pdf',
+          youtube: 'https://www.youtube.com/results?search_query=Tertulia+1032+Realidade+Unica',
+          pageUrl: 'https://enciclopediadaconscienciologia.org/1032-'
+        },
+        {
+          numero: 2421,
+          titulo: '2421 - Lealdade Evolutiva',
+          verbetografo: 'Equipe Enciclopédia',
+          definologia: 'A lealdade evolutiva é a postura cosmoética de fidelidade aos princípios evolutivos e à assistência interconsciencial.',
+          sinonimologia: '1. Fidelidade evolutiva. 2. Coerência cosmoética. 3. Adesão à proéxis.',
+          pdf: 'https://arquivos.enciclopediadaconscienciologia.org/verbetes/2421.pdf',
+          youtube: 'https://www.youtube.com/results?search_query=Tertulia+2421+Lealdade+Evolutiva',
+          pageUrl: 'https://enciclopediadaconscienciologia.org/2421-'
+        },
+        {
+          numero: 4237,
+          titulo: '4237 - Fugacidade de Vínculos Afetivos',
+          verbetografo: 'Equipe Enciclopédia',
+          definologia: 'Condição de transitoriedade acentuada na manutenção de laços afetivos intrafísicos.',
+          sinonimologia: '1. Efemeridade afetiva. 2. Volatilidade relacional. 3. Inconstância nos vínculos.',
+          pdf: 'https://arquivos.enciclopediadaconscienciologia.org/verbetes/4237.pdf',
+          youtube: 'https://www.youtube.com/results?search_query=Tertulia+4237+Fugacidade+de+Vinculos+Afetivos',
+          pageUrl: 'https://enciclopediadaconscienciologia.org/4237-'
+        },
+        {
+          numero: 1200,
+          titulo: '1200 - Autolucidez',
+          verbetografo: 'W. V. - Waldo Vieira',
+          definologia: 'Grau máximo de clareza mental e discernimento da consciência em relação a si mesma e à realidade.',
+          sinonimologia: '1. Autodiscernimento. 2. Clareza intraconsciencial. 3. Lucidez pessoal.',
+          pdf: 'https://arquivos.enciclopediadaconscienciologia.org/verbetes/1200.pdf',
+          youtube: 'https://www.youtube.com/results?search_query=Tertulia+1200+Autolucidez',
+          pageUrl: 'https://enciclopediadaconscienciologia.org/1200-'
+        }
+      ];
+
+      var VIDEOS_CONSC_LIST = [
+        { title: 'Tertúlia 1580 - Autovivência das prioridades (Autopriologia) - Waldo Vieira', channel: 'Tertuliarium', url: 'https://www.youtube.com/watch?v=kqSYfUAWoIA' },
+        { title: 'Tertúlia 1561 - Tranquilidade (Serenologia) - Waldo Vieira', channel: 'Tertuliarium', url: 'https://www.youtube.com/watch?v=FmX2c4dHQFI' },
+        { title: 'Tertúlia 2025 - Efeito da autodesperticidade (Despertologia) - Waldo Vieira', channel: 'Tertuliarium', url: 'https://www.youtube.com/watch?v=A6C93OAb5cc' },
+        { title: 'Tertúlia 1803 - Autodomínio da Vontade - Waldo Vieira (CEAEC)', channel: 'Tertuliarium', url: 'https://www.youtube.com/watch?v=SdbpVeW-X_k' },
+        { title: 'Tertúlia 3653 - Sinergismo energossoma-mentalsoma (Evoluciologia)', channel: 'Tertuliarium', url: 'https://www.youtube.com/watch?v=ya1ypHFXzWI' },
+        { title: 'Tertúlia 4906 - Técnica da Compressão do Energossoma', channel: 'Tertuliarium', url: 'https://www.youtube.com/watch?v=dyJ9ZKc9gCs' },
+        { title: 'Projeção Lúcida: Alavancador da Inversão Existencial', channel: 'IIPC', url: 'https://www.youtube.com/watch?v=SlfY3vv3gfc' },
+        { title: 'Programa Projeciologia - Desenvolvimento da Projetabilidade Lúcida', channel: 'IIPC', url: 'https://www.youtube.com/watch?v=jUqLBrdFN48' },
+        { title: 'Dica Básica Para Desenvolver a Projeção Lúcida (Cortes-IIPC)', channel: 'IIPC', url: 'https://www.youtube.com/watch?v=_OR_cfaNbCA' },
+        { title: 'Autoconsciencioterapia & Reciclagem Intraconsciencial - Palestra On-line', channel: 'OIC', url: 'https://www.youtube.com/watch?v=bL2PSDg9xwY' },
+        { title: 'Projeção Lúcida e Proéxis', channel: 'Canal da Programação Existencial', url: 'https://www.youtube.com/watch?v=xWFKMnnEGsE' }
+      ];
+
+      // Canais do YouTube para sorteio dinâmico via RSS
+      var YOUTUBE_CHANNELS = [
+        { name: 'Tertuliarium', id: 'UCF0v4f2o-s8vE8f6g3X7q6g' },
+        { name: 'IIPC', id: 'UCPq7Z5W0G6jT8R3n2c8l0gQ' },
+        { name: 'OIC', id: 'UC0lF5s1Y9hK4w2m6x8b3qZw' },
+        { name: 'Calepino Conscienciológico', url: 'https://www.youtube.com/@CalepinoConscienciologico' },
+        { name: 'Hubcons', url: 'https://www.youtube.com/@Hubcons' },
+        { name: 'Serenus IC', url: 'https://www.youtube.com/@serenusic' }
+      ];
+      var videoRssCache = [];
+      var channelIdCache = {};
+
+      var ORTOPENSATAS_LIST = [
+        { text: 'A assistência esclarecedora começa quando respeitamos o momento evolutivo do assistido.', source: 'Léxico de Ortopensatas' },
+        { text: 'A autocrítica sadia é o primeiro passo para a reciclagem intraconsciencial efetiva.', source: 'Léxico de Ortopensatas' },
+        { text: 'Ninguém evolui sozinho: a interassistencialidade é o motor da evolução grupal.', source: 'Léxico de Ortopensatas' },
+        { text: 'O autodiscernimento é a bússola que orienta a consciência através das escolhas evolutivas.', source: 'Léxico de Ortopensatas' },
+        { text: 'A serenidade é a maturidade das emoções aliada ao equilíbrio da razão.', source: 'Léxico de Ortopensatas' },
+        { text: 'A cosmoética é a moral cósmica que orienta a consciência em todas as dimensões.', source: 'Léxico de Ortopensatas' },
+        { text: 'Quem não escreve o próprio livro da vida acaba sendo apenas personagem da história alheia.', source: 'Léxico de Ortopensatas' },
+        { text: 'A reciclagem intraconsciencial exige coragem para olhar de frente os próprios traços fardos.', source: 'Léxico de Ortopensatas' },
+        { text: 'A autopesquisa diária é o laboratório permanente da consciência lúcida.', source: 'Léxico de Ortopensatas' },
+        { text: 'A paciência assistencial é a arte de aguardar o tempo certo do outro sem perder a própria firmeza.', source: 'Léxico de Ortopensatas' },
+        { text: 'Quanto maior o conhecimento, maior a responsabilidade cosmoética.', source: 'Léxico de Ortopensatas' },
+        { text: 'A proéxis é o compromisso evolutivo assumido antes do renascimento intrafísico.', source: 'Léxico de Ortopensatas' }
+      ];
+
+      var QUESTIONOLOGIAS_SAMPLE = [
+        { verbete: '791 - Parainalienabilidade', frase: 'OS AUTOGRAFOPENSENES, EM GERAL, SÃO AUTOMATICAMENTE INSERIDOS, DE MODO INDELÉVEL, NO MICROUNIVERSO DA CONSCIÊNCIA, SEM NENHUMA POSSIBILIDADE DE USURPAÇÃO OU PLAGIATO POR OUTREM.', questionologia: 'Você, leitor ou leitora, já esteve envolvido em algum caso de intrusão quanto aos próprios direitos? Como se saiu cosmoeticamente da questão?', pdf: 'https://arquivos.enciclopediadaconscienciologia.org/verbetes/791.pdf' },
+        { verbete: '2421 - Lealdade Evolutiva', frase: 'A LEALDADE EVOLUTIVA EXIGE AUTOCRÍTICA CONSTANTE E ALINHAMENTO COM A COSMOÉTICA.', questionologia: 'Você, leitor ou leitora, compreende o propósito íntimo de manter a lealdade evolutiva? Desde quando?', pdf: 'https://arquivos.enciclopediadaconscienciologia.org/verbetes/2421.pdf' },
+        { verbete: '1032 - Realidade Única', frase: 'A REALIDADE ÚNICA ABARCA TODAS AS DIMENSÕES E MANIFESTAÇÕES CONSCIENCIAIS DO COSMOS.', questionologia: 'Você, leitor ou leitora, tem buscado ampliar a própria cosmovisão para além do plano intrafísico?', pdf: 'https://arquivos.enciclopediadaconscienciologia.org/verbetes/1032.pdf' },
+        { verbete: '1200 - Autolucidez', frase: 'O PREDOMÍNIO ÓBVIO DE ESPECÍFICO PLANO EXISTENCIAL NAS MANIFESTAÇÕES AUTOPENSÊNICAS DETERMINA O NÍVEL DE AUTOLUCIDEZ.', questionologia: 'Qual é o seu nível atual de autolucidez nas decisões cotidianas? O que falta para ampliá-lo?', pdf: 'https://arquivos.enciclopediadaconscienciologia.org/verbetes/1200.pdf' }
+      ];
+
+      function escapeHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function fetchWithTimeout(url, ms) {
+        var c = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var t = setTimeout(function () { if (c) c.abort(); }, ms || 7000);
+        return fetch(url, c ? { signal: c.signal } : {}).finally(function () { clearTimeout(t); });
+      }
+
+      function limparTextoPdf(s) {
+        return String(s || '')
+          .replace(/\*+/g, '')
+          .replace(/([a-záéíóúâêôãõç])-\s*#*\s*\n*\s*#*\s*([a-záéíóúâêôãõç])/gi, '$1$2')
+          .replace(/(^|\s)#+\s*/g, '$1')
+          .replace(/([a-záéíóúâêôãõç])-\s+([a-záéíóúâêôãõç])/gi, '$1$2')
+          .replace(/\s+/g, ' ')
+          .replace(/\s+([?.!,;:])/g, '$1')
+          .replace(/^\s*[.\-:–—#]+\s*/, '')
+          .trim();
+      }
+
+      function getYouTubeId(url) {
+        if (!url) return '';
+        var m = String(url).match(/(?:youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
+        return m ? m[1] : '';
+      }
+
+      function renderVideoConsc(v) {
+        var ytId = getYouTubeId(v.url);
+        document.getElementById('card-video').innerHTML =
+          '<div class="space-y-2.5">' +
+            (ytId
+              ? '<a href="' + escapeHtml(v.url) + '" target="_blank" rel="noopener noreferrer" class="relative block w-full aspect-video rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-900 group" title="Clique para assistir no YouTube">' +
+                  '<img src="https://img.youtube.com/vi/' + ytId + '/hqdefault.jpg" alt="' + escapeHtml(v.title) + '" class="w-full h-full object-cover group-hover:scale-105 transition duration-300 opacity-90 group-hover:opacity-100" />' +
+                  '<div class="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/15 transition">' +
+                    '<div class="w-12 h-9 rounded-xl bg-red-600 group-hover:bg-red-700 flex items-center justify-center shadow-lg transition">' +
+                      '<svg class="w-5 h-5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>' +
+                    '</div>' +
+                  '</div>' +
+                '</a>'
+              : '') +
+            '<h3 class="font-bold text-xs sm:text-sm leading-snug">' + escapeHtml(v.title) + '</h3>' +
+            '<p class="text-[11px] text-slate-500 dark:text-slate-400">' + escapeHtml(v.channel) + '</p>' +
+            '<a href="' + escapeHtml(v.url) + '" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-[11px] font-semibold">Abrir no YouTube ↗</a>' +
+          '</div>';
+      }
+
+      // Busca o total atual de verbetes na página inicial do Repositório
+      function syncTotalVerbetes() {
+        return fetchWithTimeout('https://r.jina.ai/https://enciclopediadaconscienciologia.org/', 5000)
+          .then(function (r) { return r.ok ? r.text() : ''; })
+          .then(function (txt) {
+            var m = String(txt || '').match(/(\d{4,5})\s*\n?\s*Verbetes\b/i);
+            if (m) {
+              var n = parseInt(m[1], 10);
+              if (n >= 7600) totalVerbetes = n;
+            }
+          })
+          .catch(function () {});
+      }
+
+      function renderVerbete(v) {
+        var ytId = getYouTubeId(v.youtube);
+        document.getElementById('card-verbete').innerHTML =
+          '<div class="space-y-3">' +
+            '<h3 class="font-bold text-base sm:text-lg text-sky-800 dark:text-sky-300 leading-snug">' + escapeHtml(v.titulo) + '</h3>' +
+            (v.verbetografo ? '<p class="text-xs text-slate-600 dark:text-slate-300"><strong>Verbetógrafo:</strong> ' + escapeHtml(v.verbetografo) + '</p>' : '') +
+            '<div class="flex flex-wrap gap-1.5 text-[11px]">' +
+              (v.especialidade ? '<span class="px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-sky-900/40 text-sky-800 dark:text-sky-200 font-semibold">' + escapeHtml(v.especialidade) + '</span>' : '') +
+              (v.temaCentral ? '<span class="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">' + escapeHtml(v.temaCentral) + '</span>' : '') +
+              (v.dataTertulia ? '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 font-semibold">Tertúlia: ' + escapeHtml(v.dataTertulia) + '</span>' : '') +
+            '</div>' +
+            '<p class="font-serif text-[14px] sm:text-[15px] text-slate-800 dark:text-slate-200 leading-[1.8]"><strong class="font-sans text-xs uppercase tracking-wider text-sky-700 dark:text-sky-400">Definologia:</strong> ' + escapeHtml(v.definologia) + '</p>' +
+            (v.sinonimologia ? '<p class="font-serif text-[13px] sm:text-[14px] text-slate-700 dark:text-slate-300 leading-[1.75]"><strong class="font-sans text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Sinonimologia:</strong> ' + escapeHtml(v.sinonimologia) + '</p>' : '') +
+            (ytId
+              ? '<a href="' + escapeHtml(v.youtube) + '" target="_blank" rel="noopener noreferrer" class="relative block w-full max-w-sm aspect-video rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-900 group mt-2" title="Clique para assistir a Tertúlia no YouTube">' +
+                  '<img src="https://img.youtube.com/vi/' + ytId + '/hqdefault.jpg" alt="Capa da Tertúlia" class="w-full h-full object-cover group-hover:scale-105 transition duration-300 opacity-90 group-hover:opacity-100" />' +
+                  '<div class="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/15 transition">' +
+                    '<div class="w-14 h-10 rounded-xl bg-red-600 group-hover:bg-red-700 flex items-center justify-center shadow-lg transition">' +
+                      '<svg class="w-6 h-6 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>' +
+                    '</div>' +
+                  '</div>' +
+                '</a>'
+              : '') +
+            '<div class="flex flex-wrap gap-2 pt-1">' +
+              (v.pdf ? '<a href="' + escapeHtml(v.pdf) + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-semibold">Abrir PDF ↗</a>' : '') +
+              (v.youtube ? '<a href="' + escapeHtml(v.youtube) + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white text-[11px] font-semibold">Assistir a Tertúlia ↗</a>' : '') +
+              (v.pageUrl ? '<a href="' + escapeHtml(v.pageUrl) + '" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-semibold">Página Oficial ↗</a>' : '') +
+            '</div>' +
+          '</div>';
+      }
+
+      window.drawVerbete = function () {
+        var pool = VERBETES_SAMPLE.filter(function (v) { return recentVerbetes.indexOf(v.numero) === -1; });
+        if (!pool.length) { recentVerbetes = []; pool = VERBETES_SAMPLE; }
+        var fallback = pool[Math.floor(Math.random() * pool.length)];
+        var randomNum = Math.floor(Math.random() * totalVerbetes) + 1;
+        recentVerbetes.push(fallback.numero);
+
+        renderVerbete({
+          numero: randomNum,
+          titulo: randomNum + ' - Buscando verbete...',
+          verbetografo: '',
+          especialidade: '',
+          temaCentral: '',
+          dataTertulia: '',
+          definologia: 'Consultando a Enciclopédia da Conscienciologia...',
+          sinonimologia: '',
+          pdf: 'https://arquivos.enciclopediadaconscienciologia.org/verbetes/' + randomNum + '.pdf',
+          youtube: 'https://www.youtube.com/results?search_query=Tertulia+' + randomNum,
+          pageUrl: 'https://enciclopediadaconscienciologia.org/' + randomNum + '-'
+        });
+
+        fetchWithTimeout('https://r.jina.ai/https://enciclopediadaconscienciologia.org/' + randomNum + '-', 6000)
+          .then(function (r) { return r.ok ? r.text() : ''; })
+          .then(function (txt) {
+            var text = String(txt || '');
+            var titleRx = new RegExp('(?:^|[>#\\s\\[("])(' + randomNum + '\\s*[-–—]\\s*[^\\n<|\\]"]{3,110})', 'm');
+            var tMatch = text.match(titleRx);
+            if (!tMatch) throw new Error('not_found');
+
+            var titulo = tMatch[1].replace(/\s*[-–—]\s*Repositório de Verbetes.*$/i, '').replace(/\*+/g, '').trim();
+            var verbetografoMatch = text.match(/Verbet[oó]grafo\s*:\s*([^\n<]{2,120})/i);
+            var espMatch = text.match(/Especialidade\s*:\s*([^\n<]{2,80})/i);
+            var temaMatch = text.match(/Tema\s+Central\s*:\s*([^\n<]{2,60})/i);
+            var dataMatch = text.match(/Data\s+da\s+Tert[uú]lia\s*:\s*([^\n<]{2,60})/i);
+            var pdfMatch = text.match(/https?:\/\/arquivos\.enciclopediadaconscienciologia\.org\/verbetes\/[^"'\s)]+\.pdf/i);
+            var pdfUrl = pdfMatch ? pdfMatch[0] : ('https://arquivos.enciclopediadaconscienciologia.org/verbetes/' + randomNum + '.pdf');
+            var ytMatch = text.match(/https?:\/\/(?:www\.)?(?:youtube\.com\/(?:watch\?v=|live\/|shorts\/)|youtu\.be\/)[A-Za-z0-9_-]{11}[^"'\s)]*/i);
+            var ytUrl = ytMatch ? ytMatch[0] : ('https://www.youtube.com/results?search_query=' + encodeURIComponent('Tertulia ' + titulo));
+
+            var obj = {
+              numero: randomNum,
+              titulo: titulo,
+              verbetografo: verbetografoMatch ? verbetografoMatch[1].replace(/\*+/g, '').trim() : '',
+              especialidade: espMatch ? espMatch[1].replace(/\*+/g, '').trim() : '',
+              temaCentral: temaMatch ? temaMatch[1].replace(/\*+/g, '').trim() : '',
+              dataTertulia: dataMatch ? dataMatch[1].replace(/\*+/g, '').trim() : '',
+              definologia: 'Carregando definologia do PDF oficial...',
+              sinonimologia: '',
+              pdf: pdfUrl,
+              youtube: ytUrl,
+              pageUrl: 'https://enciclopediadaconscienciologia.org/' + randomNum + '-'
+            };
+            renderVerbete(obj);
+
+            // Busca Definologia e Sinonimologia diretamente do PDF oficial
+            fetchWithTimeout('https://r.jina.ai/' + pdfUrl, 7500)
+              .then(function (rPdf) { return rPdf.ok ? rPdf.text() : ''; })
+              .then(function (pdfTxt) {
+                var cleanPdf = String(pdfTxt || '');
+                var pdfDef = cleanPdf.match(/Definologia[\s.:]+([\s\S]{15,700}?)(?=\n\s*(?:[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+ologia\b|Sinonimologia|Antonimologia|Especif|$))/i);
+                obj.definologia = pdfDef ? limparTextoPdf(pdfDef[1]) : 'Abra o PDF ou a Página Oficial para ler a definologia completa.';
+                var pdfSin = cleanPdf.match(/Sinonimologia[\s.:]+([\s\S]{10,450}?)(?=\n\s*(?:[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+ologia\b|Antonimologia|Especif|$))/i);
+                if (pdfSin) obj.sinonimologia = limparTextoPdf(pdfSin[1]);
+                renderVerbete(obj);
+              })
+              .catch(function () {
+                obj.definologia = 'Abra o PDF ou a Página Oficial para ler a definologia completa.';
+                renderVerbete(obj);
+              });
+          })
+          .catch(function () { renderVerbete(fallback); });
+      };
+      function resolveChannelId(ch) {
+        if (ch.id) return Promise.resolve(ch.id);
+        if (channelIdCache[ch.url]) return Promise.resolve(channelIdCache[ch.url]);
+        return fetchWithTimeout('https://r.jina.ai/' + ch.url, 6000)
+          .then(function (r) { return r.ok ? r.text() : ''; })
+          .then(function (txt) {
+            var m = String(txt || '').match(/channel_id=(UC[A-Za-z0-9_-]{22})/) ||
+                    String(txt || '').match(/\/channel\/(UC[A-Za-z0-9_-]{22})/);
+            if (m) {
+              channelIdCache[ch.url] = m[1];
+              return m[1];
+            }
+            return '';
+          })
+          .catch(function () { return ''; });
+      }
+
+      window.drawVideoConsc = function () {
+        var el = document.getElementById('card-video');
+        if (videoRssCache.length) {
+          var poolRss = videoRssCache.filter(function (v) { return recentVideos.indexOf(v.url) === -1; });
+          if (!poolRss.length) { recentVideos = []; poolRss = videoRssCache; }
+          var chosen = poolRss[Math.floor(Math.random() * poolRss.length)];
+          recentVideos.push(chosen.url);
+          renderVideoConsc(chosen);
+          return;
+        }
+
+        el.innerHTML = '<p class="text-xs text-slate-500 py-2">Buscando vídeo aleatório nos canais...</p>';
+        var ch = YOUTUBE_CHANNELS[Math.floor(Math.random() * YOUTUBE_CHANNELS.length)];
+
+        resolveChannelId(ch)
+          .then(function (chId) {
+            if (!chId) throw new Error('no_channel_id');
+            var rssUrl = 'https://www.youtube.com/feeds/videos.xml?channel_id=' + encodeURIComponent(chId);
+            var apiUrl = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rssUrl);
+            return fetchWithTimeout(apiUrl, 6000);
+          })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (j) {
+            if (!j || !Array.isArray(j.items) || !j.items.length) throw new Error('empty');
+            videoRssCache = j.items.map(function (it) {
+              return {
+                title: it.title || 'Vídeo',
+                channel: (j.feed && j.feed.title) ? j.feed.title : ch.name,
+                url: it.link || ''
+              };
+            }).filter(function (v) { return Boolean(v.url); });
+            if (!videoRssCache.length) throw new Error('empty');
+            window.drawVideoConsc();
+          })
+          .catch(function () {
+            var pool = VIDEOS_CONSC_LIST.filter(function (v) { return recentVideos.indexOf(v.url) === -1; });
+            if (!pool.length) { recentVideos = []; pool = VIDEOS_CONSC_LIST; }
+            var v = pool[Math.floor(Math.random() * pool.length)];
+            recentVideos.push(v.url);
+            renderVideoConsc(v);
+          });
+      };
+
+      window.drawOrtopensata = function () {
+        var pool = ORTOPENSATAS_LIST.filter(function (o) { return recentOrtopensatas.indexOf(o.text) === -1; });
+        if (!pool.length) { recentOrtopensatas = []; pool = ORTOPENSATAS_LIST; }
+        var o = pool[Math.floor(Math.random() * pool.length)];
+        recentOrtopensatas.push(o.text);
+        document.getElementById('card-ortopensata').innerHTML =
+          '<div class="space-y-2.5 py-1">' +
+            '<blockquote class="border-l-4 border-sky-400 dark:border-sky-600 pl-3.5 py-0.5">' +
+              '<p class="font-serif text-sm sm:text-[15px] italic text-slate-800 dark:text-slate-100 leading-[1.8]">"' + escapeHtml(o.text) + '"</p>' +
+            '</blockquote>' +
+            '<p class="text-xs font-semibold text-slate-500 dark:text-slate-400 pl-1">— ' + escapeHtml(o.source) + '</p>' +
+          '</div>';
+      };
+
+      function renderQuestionologia(q) {
+        document.getElementById('card-questionologia').innerHTML =
+          '<div class="space-y-3">' +
+            '<h3 class="font-bold text-sm sm:text-base text-sky-800 dark:text-sky-300">' + escapeHtml(q.verbete) + '</h3>' +
+            '<div class="border-l-4 border-amber-400 dark:border-amber-600 pl-3.5 py-1 bg-amber-50/50 dark:bg-amber-950/20 rounded-r-xl">' +
+              '<p class="text-xs font-sans font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-1">Frase Enfática</p>' +
+              '<p class="font-serif text-[14px] sm:text-[15px] leading-[1.75] text-slate-800 dark:text-slate-100"><span class="versalete">"' + escapeHtml(q.frase) + '"</span></p>' +
+            '</div>' +
+            '<p class="font-serif text-[14px] sm:text-[15px] italic text-sky-900 dark:text-sky-200 leading-[1.8]"><strong class="font-sans not-italic text-xs uppercase tracking-wider text-sky-700 dark:text-sky-400">Questionologia:</strong> ' + escapeHtml(q.questionologia) + '</p>' +
+            (q.pdf ? '<a href="' + escapeHtml(q.pdf) + '" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition">Abrir PDF ↗</a>' : '') +
+          '</div>';
+      }
+
+      window.drawQuestionologia = function () {
+        var pool = QUESTIONOLOGIAS_SAMPLE.filter(function (q) { return recentQuestionologias.indexOf(q.verbete) === -1; });
+        if (!pool.length) { recentQuestionologias = []; pool = QUESTIONOLOGIAS_SAMPLE; }
+        var fallback = pool[Math.floor(Math.random() * pool.length)];
+        var randomNum = Math.floor(Math.random() * totalVerbetes) + 1;
+        recentQuestionologias.push(fallback.verbete);
+
+        renderQuestionologia({
+          verbete: randomNum + ' - Buscando verbete...',
+          frase: 'CONSULTANDO A ENCICLOPÉDIA DA CONSCIENCIOLOGIA...',
+          questionologia: 'Aguarde um instante...',
+          pdf: 'https://arquivos.enciclopediadaconscienciologia.org/verbetes/' + randomNum + '.pdf'
+        });
+
+        var pageUrl = 'https://enciclopediadaconscienciologia.org/' + randomNum + '-';
+        fetchWithTimeout('https://r.jina.ai/' + pageUrl, 6000)
+          .then(function (r) { return r.ok ? r.text() : ''; })
+          .then(function (pageTxt) {
+            var pText = String(pageTxt || '');
+            var titleRx = new RegExp('(?:^|[>#\\s\\[("])(' + randomNum + '\\s*[-–—]\\s*[^\\n<|\\]"]{3,110})', 'm');
+            var tMatch = pText.match(titleRx);
+            var titulo = tMatch ? tMatch[1].replace(/\s*[-–—]\s*Repositório de Verbetes.*$/i, '').replace(/\*+/g, '').trim() : ('Verbete #' + randomNum);
+            var pdfMatch = pText.match(/https?:\/\/arquivos\.enciclopediadaconscienciologia\.org\/verbetes\/[^"'\s)]+\.pdf/i);
+            var pdfUrl = pdfMatch ? pdfMatch[0] : ('https://arquivos.enciclopediadaconscienciologia.org/verbetes/' + randomNum + '.pdf');
+
+            return fetchWithTimeout('https://r.jina.ai/' + pdfUrl, 8000)
+              .then(function (r2) { return r2.ok ? r2.text() : ''; })
+              .then(function (pdfTxt) {
+                var full = String(pdfTxt || '');
+                // Tenta primeiro com o rótulo "Frase Enfática" se existir
+                var fraseMatch = full.match(/Frase\s+Enf[aá]tica\s*[:.]?\s*([\s\S]{10,600}?)(?=\n\s*(?:Questionologia|Especif|Bibliografia|Webgrafia|Megapensene|Perfil|Sinonimologia|\d{1,2}\.)|\n\s*\n\s*[A-ZÁÉÍÓÚ])/i);
+                var fraseLimpa = fraseMatch ? limparTextoPdf(fraseMatch[1]) : '';
+
+                // Padrão real do PDF da Enciclopédia: bloco em versalete logo após a Remissiologia e antes de "Questionologia."
+                var questIdx = full.search(/(?:^|[\s*#])Questionologia\s*[:.]/i);
+                if (!fraseLimpa && questIdx !== -1) {
+                  var remIdx = full.lastIndexOf('Remissiologia', questIdx);
+                  var startIdx = remIdx !== -1 ? remIdx : Math.max(0, questIdx - 1200);
+                  var between = full.slice(startIdx, questIdx).trim();
+
+                  // Remove o cabeçalho da Remissiologia e todos os itens numerados (1. ... 15. ...)
+                  var lines = between.split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+                  var lastItemIdx = -1;
+                  for (var i = 0; i < lines.length; i++) {
+                    if (/^\d{1,2}\.\s/.test(lines[i]) || /;\s*(?:Homeost[aá]tico|Nosogr[aá]fico|Neutro|P[aá]tico)\.?$/i.test(lines[i]) || /Remissiologia/i.test(lines[i])) {
+                      lastItemIdx = i;
+                    }
+                  }
+                  var candidate = (lastItemIdx !== -1 ? lines.slice(lastItemIdx + 1) : lines).join(' ');
+                  if (candidate.length >= 15) {
+                    fraseLimpa = limparTextoPdf(candidate);
+                  }
+                }
+
+                var questMatch = full.match(/(?:^|[\s*#])Questionologia\s*[:.*#\s]+([\s\S]{10,600}?)(?=\n\s*(?:Bibliografia|Filmografia|Webgrafia|Megapensene|Perfil|Frase\s+Enf[aá]tica|Especif|G\.\s*S\.)|\n\s*\n\s*[A-ZÁÉÍÓÚ#*]{2,}|$)/i);
+                var questLimpa = questMatch ? limparTextoPdf(questMatch[1]) : '';
+                if (!fraseLimpa && !questLimpa) throw new Error('not_found');
+
+                renderQuestionologia({
+                  verbete: titulo,
+                  frase: fraseLimpa || 'Abra o PDF oficial para ler a Frase Enfática completa.',
+                  questionologia: questLimpa || 'Abra o PDF oficial para ler a Questionologia completa.',
+                  pdf: pdfUrl
+                });
+              });
+          })
+          .catch(function () { renderQuestionologia(fallback); });
+      };
+
+      window.toggleTheme = function () {
+        var isDark = document.documentElement.classList.toggle('dark');
+        document.getElementById('theme-btn').textContent = isDark ? 'Tema Claro' : 'Tema Escuro';
+      };
+
+      window.drawAll = function () {
+        window.drawVerbete();
+        window.drawVideoConsc();
+        window.drawOrtopensata();
+        window.drawQuestionologia();
+      };
+
+      document.getElementById('bg-layer').style.backgroundImage = "url('https://picsum.photos/seed/" + Math.floor(Math.random() * 10000) + "/1280/720')";
+      syncTotalVerbetes().finally(function () {
+        window.drawAll();
+      });
+    })();
+  </script>
+</body>
+</html>
